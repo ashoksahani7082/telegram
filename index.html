@@ -36,4 +36,9 @@
 let seconds=600;const timer=document.getElementById('timer');function tick(){const m=Math.floor(seconds/60),s=seconds%60;timer.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(seconds>0)seconds--;}tick();setInterval(tick,1000);
 const btn=document.getElementById('joinBtn'),btnText=document.getElementById('btnText'),status=document.getElementById('status');
 btn.addEventListener('click',async()=>{if(btn.disabled)return;btn.disabled=true;btnText.textContent='PREPARING LINK…';status.textContent='Creating your secure Telegram join link';try{const p=new URLSearchParams(location.search),readCookie=n=>document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'))?.[1]||null;const r=await fetch('/api/create-invite',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:p.get('utm_source'),campaign:p.get('utm_campaign'),medium:p.get('utm_medium'),content:p.get('utm_content'),term:p.get('utm_term'),fbp:readCookie('_fbp'),fbc:readCookie('_fbc'),landing_url:location.href,landing_referrer:document.referrer?new URL(document.referrer).hostname:null,user_agent:navigator.userAgent})});const d=await r.json();if(!r.ok||!d.ok||!d.invite_link)throw new Error(d.error||'Unable to create invite link');location.href=d.invite_link;}catch(e){console.error(e);status.textContent='Could not create a join link. Please try again in a moment.';btnText.textContent='TRY AGAIN';btn.disabled=false;}});
-</script></body></html>
+</script>
+<style>
+.pb-attribution{padding:14px 12px;text-align:center;font:500 12px/1.5 Arial,sans-serif;color:#777;background:transparent}.pb-attribution a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div class="pb-attribution">Ads managed by <a href="https://primeboostmedia.site" target="_blank" rel="noopener noreferrer">PrimeBoostMedia Agency</a></div>
+</body></html>
